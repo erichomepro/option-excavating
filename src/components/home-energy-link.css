@@ -51,6 +51,16 @@
     margin: 36px 0 10px;
   }
   .home-hero.entered .home-energy-link.hero-fade { transform: none; }
+  /* The hero is a flex row; without wrapping, the static card sits beside the text. */
+  .home-hero { flex-wrap: wrap; align-content: center; }
+  .home-hero > .container.home-hero-inner { flex: 0 0 100%; min-width: 0; }
+  .home-energy-link,
+  .home-hero .home-energy-link.hero-fade,
+  .home-hero.entered .home-energy-link.hero-fade {
+    width: calc(100% - 48px);
+    max-width: 420px;
+    margin: 32px 24px 16px;
+  }
 }
 @media (max-width: 560px) {
   .home-energy-link { max-width: 100%; }
