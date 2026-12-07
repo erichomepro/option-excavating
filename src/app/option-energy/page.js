@@ -79,10 +79,6 @@ export default function OptionEnergyPage() {
         </div>
         <div className="page-hero-overlay" />
         <div className="container page-hero-inner">
-          <div className="oe-logo-tile">
-            <Image src={`${IMG}/option-energy-logo.png`} alt="Option Energy" width={208} height={64} priority />
-          </div>
-          <br />
           <span className="eyebrow">Option Energy</span>
           <h1>Energy Projects for Tomorrow.</h1>
           <p className="oe-hero-sub">Big enough to deliver. Focused enough to care.</p>

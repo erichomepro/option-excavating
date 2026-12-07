@@ -1,0 +1,63 @@
+/* Homepage Option Energy link (right side of the hero). Colours, fonts, easing
+   and hover behaviour come from the site stylesheet's own tokens and svc-card. */
+.home-energy-link {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: max(24px, calc((100vw - var(--maxw)) / 2 + 24px));
+  width: clamp(250px, 24vw, 330px);
+  transform: translateY(-50%);
+  display: block;
+}
+.home-energy-card { height: 100%; }
+.home-energy-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 34px 26px;
+  border-bottom: 1px solid var(--line);
+}
+.home-energy-logo img { width: 100%; height: auto; }
+.home-energy-body { gap: 16px; }
+.home-energy-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: .5px;
+}
+.home-energy-cta { align-self: flex-start; }
+.home-energy-link:hover .home-energy-card {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
+}
+.home-energy-link:hover .home-energy-cta { background: #fff; color: var(--ink); }
+.home-energy-link:hover .home-energy-cta svg { transform: translate(4px); }
+
+/* Entrance: same as the hero's hero-fade (opacity and 26px rise, 0.7s, delayed 0.78s),
+   but the vertical centring offset is kept. */
+.home-hero .home-energy-link.hero-fade { transform: translateY(calc(-50% + 26px)); }
+.home-hero.entered .home-energy-link.hero-fade { transform: translateY(-50%); }
+
+/* Tablet and mobile: stack under the hero text, full width of the text column. */
+@media (max-width: 1100px) {
+  .home-energy-link,
+  .home-hero .home-energy-link.hero-fade {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 420px;
+    margin: 36px 0 10px;
+  }
+  .home-hero.entered .home-energy-link.hero-fade { transform: none; }
+}
+@media (max-width: 560px) {
+  .home-energy-link { max-width: 100%; }
+  .home-energy-logo { padding: 22px 40px 18px; }
+}
+
+/* Option Energy page header logo (replaces the Option Excavating logo on that page only).
+   Same height as the site header logo: 46px, 38px when the nav shrinks. */
+.nav-logo-energy img { height: 46px; }
+.nav-shrink .nav-logo-energy img { height: 38px; }

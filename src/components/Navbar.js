@@ -34,14 +34,21 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
+  // The Option Energy page shows the Option Energy logo in the header logo spot.
+  const isOptionEnergy = pathname === '/option-energy' || pathname.startsWith('/option-energy/');
+
   const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
     <>
       <nav className={`nav ${scrolled ? 'nav-solid nav-shrink' : 'nav-transparent'}`}>
         <div className="nav-inner">
-          <Link href="/" className="nav-logo" aria-label="Option Excavating home">
-            <Image src={SITE.logo} alt="Option Excavating Inc." width={170} height={46} priority />
+          <Link href={isOptionEnergy ? '/option-energy' : '/'} className={`nav-logo${isOptionEnergy ? ' nav-logo-energy' : ''}`} aria-label={isOptionEnergy ? 'Option Energy' : 'Option Excavating home'}>
+            {isOptionEnergy ? (
+              <Image src="/media/option-energy/option-energy-logo-transparent.png" alt="Option Energy" width={170} height={54} priority />
+            ) : (
+              <Image src={SITE.logo} alt="Option Excavating Inc." width={170} height={46} priority />
+            )}
           </Link>
 
           <ul className="nav-links">

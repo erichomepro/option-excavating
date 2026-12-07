@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowIcon } from '@/components/icons';
+import HomeEnergyLink from '@/components/HomeEnergyLink';
 
 // Hero with a lazy-loaded background video. The poster image renders
 // immediately as a CSS background layer (so first paint never waits on the
@@ -73,6 +74,8 @@ export default function HomeHero() {
           </Link>
         </div>
       </div>
+
+      <HomeEnergyLink />
 
       <a href="#hero-next" className="hero-scroll" aria-label="Scroll down">
         <span className="hero-scroll-chevron" />
