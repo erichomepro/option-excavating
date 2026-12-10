@@ -3,6 +3,8 @@ import './globals.css';
 import { SITE } from '@/data/site';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import EnergyFooter from '@/components/EnergyFooter';
+import FooterSwitch from '@/components/FooterSwitch';
 import FloatingQuote from '@/components/FloatingQuote';
 
 const poppins = Poppins({
@@ -96,7 +98,8 @@ export default function RootLayout({ children }) {
         />
         <Navbar />
         <main>{children}</main>
-        <Footer />
+        {/* /option-energy gets the Option Energy footer; every other page keeps Footer. */}
+        <FooterSwitch siteFooter={<Footer />} energyFooter={<EnergyFooter />} />
         <FloatingQuote />
       </body>
     </html>

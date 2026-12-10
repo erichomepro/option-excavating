@@ -800,6 +800,8 @@ h1, h2, h3, h4 {
 }
 .footer-bar a { color: #fff; opacity: 0.92; }
 .footer-bar a:hover { text-decoration: underline; }
+/* Option Energy footer (/option-energy only, EnergyFooter.js): same layout as above. */
+.footer-energy .footer-tag { color: #fff; font-weight: 600; margin-top: 6px; max-width: 400px; }
 
 /* =========================================================
    FLOATING QUOTE BUTTON
