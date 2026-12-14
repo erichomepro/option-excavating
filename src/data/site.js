@@ -7,7 +7,9 @@ export const SITE = {
   url: 'https://www.optionexcavating.com',
   phone: '780-809-1700',
   phoneHref: 'tel:+17808091700',
-  email: 'info@optionexcavating.com',
+  email: 'website@optionexcavating.com',
+  // Same Google Workspace mailbox as `email` (alias), shown where two addresses fit.
+  emailEnergy: 'website@optionenergy.ca',
   address: {
     line1: 'PO Box 5208',
     city: 'Spruce Grove',

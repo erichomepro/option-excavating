@@ -48,6 +48,9 @@ export default function Footer() {
               <span className="fc-strong">Email: </span>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
+            <p>
+              <a href={`mailto:${SITE.emailEnergy}`}>{SITE.emailEnergy}</a>
+            </p>
           </div>
         </div>
       </div>

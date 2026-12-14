@@ -11,6 +11,14 @@ export const metadata = {
   alternates: { canonical: '/contact' },
 };
 
+// A long address cannot wrap, so on a phone it widened the contact card past the page
+// margin (360 to 390 px). <wbr> lets it break after the @ only when it does not fit,
+// and is not copied with the text.
+function EmailText({ address }) {
+  const at = address.indexOf('@') + 1;
+  return <>{address.slice(0, at)}<wbr />{address.slice(at)}</>;
+}
+
 export default function ContactPage() {
   return (
     <>
@@ -36,7 +44,9 @@ export default function ContactPage() {
                 <MailIcon className="ci-icon" />
                 <div>
                   <h4>Email</h4>
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  <a href={`mailto:${SITE.email}`}><EmailText address={SITE.email} /></a>
+                  <br />
+                  <a href={`mailto:${SITE.emailEnergy}`}><EmailText address={SITE.emailEnergy} /></a>
                 </div>
               </div>
               <div className="ci-row">
@@ -44,7 +54,7 @@ export default function ContactPage() {
                 <div>
                   <h4>Address</h4>
                   <p>{SITE.address.line1}</p>
-                  <p>{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
+                  <p>{SITE.address.city}, {SITE.address.region} <span style={{ whiteSpace: 'nowrap' }}>{SITE.address.postal}</span></p>
                 </div>
               </div>
             </Reveal>
